@@ -1,0 +1,32 @@
+# ----------------------------------------------------------------------------
+# pyproject.toml
+# ----------------------------------------------------------------------------
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "titra"
+version = "0.1.0"
+description = "Extract embedded subtitles from videos and translate SRT files (offline or LLM)"
+readme = "README.md"
+requires-python = ">=3.9"
+
+license = { text = "MIT" }
+
+# Core has NO heavy dependencies. Engines are opt-in extras.
+dependencies = []
+
+[project.optional-dependencies]
+argos = ["argostranslate>=1.9.0"]
+deepl = ["requests>=2.28"]
+llm = ["requests>=2.28"]
+anthropic = ["anthropic>=0.40.0"]
+all = ["titra[argos,llm, anthropic]"]
+
+[project.scripts]
+titra = "titra.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/titra"]
